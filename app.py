@@ -1,3 +1,4 @@
+import os
 from flask import Flask, render_template, request
 
 app = Flask(__name__, template_folder='docs')
@@ -33,4 +34,6 @@ def index():
     return render_template('index.html', result=result)
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    # The Werkzeug debugger allows arbitrary code execution, so keep it off
+    # unless explicitly enabled for local development (FLASK_DEBUG=1).
+    app.run(debug=os.environ.get("FLASK_DEBUG") == "1")
